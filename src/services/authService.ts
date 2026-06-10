@@ -1,7 +1,15 @@
-const MOCK_USER = {
-  email: 'coach@performance.com',
-  password: 'StrongPass123',
+type UserRole = 'admin' | 'user'
+
+type MockAuthUser = {
+  email: string
+  password: string
+  role: UserRole
 }
+
+const MOCK_USERS: MockAuthUser[] = [
+  { email: 'admin@performance.com', password: 'AdminPass123', role: 'admin' },
+  { email: 'coach@performance.com', password: 'StrongPass123', role: 'user' },
+]
 
 const MOCK_OTP = '123456'
 
@@ -9,11 +17,12 @@ function wait(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
-export async function mockLogin(email: string, password: string) {
+export async function mockLogin(email: string, password: string): Promise<{ success: true; role: UserRole }> {
   await wait(600)
 
-  if (email === MOCK_USER.email && password === MOCK_USER.password) {
-    return { success: true }
+  const user = MOCK_USERS.find((item) => item.email === email && item.password === password)
+  if (user) {
+    return { success: true, role: user.role }
   }
 
   throw new Error('Check your email or password. If you are a new user, please register.')

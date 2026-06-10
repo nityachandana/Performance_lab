@@ -30,8 +30,8 @@ export function LoginPage() {
     setLoading(true)
 
     try {
-      await mockLogin(email, password)
-      navigate('/dashboard')
+      const result = await mockLogin(email, password)
+      navigate(result.role === 'admin' ? '/admin' : '/dashboard')
     } catch (loginError) {
       setError(loginError instanceof Error ? loginError.message : 'Unable to login.')
     } finally {
@@ -69,7 +69,13 @@ export function LoginPage() {
       </form>
 
       <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 text-center text-sm text-glow">
-        <p>
+        <p className="font-semibold">Mock credentials</p>
+        <p className="mt-2 text-left text-xs leading-6 text-slate-300">
+          Admin: <span className="text-white">admin@performance.com</span> / <span className="text-white">AdminPass123</span>
+          <br />
+          Coach: <span className="text-white">coach@performance.com</span> / <span className="text-white">StrongPass123</span>
+        </p>
+        <p className="mt-4">
           New to Performance Lab?{' '}
           <Link to="/register" className="text-ember transition hover:text-white">
             Create an account

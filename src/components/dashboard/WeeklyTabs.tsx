@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { ReactNode } from 'react'
 
 type WeeklyTabsProps = {
@@ -6,7 +7,7 @@ type WeeklyTabsProps = {
 }
 
 export function WeeklyTabs({ tabs, defaultTab = 'Monday' }: WeeklyTabsProps) {
-  const [activeTab, setActiveTab] = require('react').useState(defaultTab)
+  const [activeTab, setActiveTab] = useState(defaultTab)
 
   return (
     <div className="space-y-6">

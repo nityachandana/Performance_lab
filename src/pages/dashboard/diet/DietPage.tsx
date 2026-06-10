@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { SectionTitle } from '../../../components/dashboard/SectionTitle'
 import { WeeklyTabs } from '../../../components/dashboard/WeeklyTabs'
 import { DietTable } from '../../../components/dashboard/DietTable'
-import { getWeeklyDietPlan } from '../../../services/dietService'
+import { getWeeklyDietPlan, toggleMealCompletion } from '../../../services/dietService'
 import type { WeeklyDietPlan } from '../../../services/dietService'
 
 export function DietPage() {
@@ -12,11 +12,28 @@ export function DietPage() {
     getWeeklyDietPlan().then(setDiet)
   }, [])
 
+  const handleToggleMeal = async (mealId: string) => {
+    await toggleMealCompletion(mealId)
+    setDiet((current) =>
+      current
+        ? {
+            ...current,
+            plans: current.plans.map((plan) => ({
+              ...plan,
+              meals: plan.meals.map((meal) =>
+                meal.id === mealId ? { ...meal, completed: !meal.completed } : meal,
+              ),
+            })),
+          }
+        : current,
+    )
+  }
+
   if (!diet) return <div>Loading...</div>
 
   const tabs = diet.plans.map((plan) => ({
     day: plan.day,
-    content: <DietTable meals={plan.meals} onToggle={(id) => console.log('Toggled:', id)} />,
+    content: <DietTable meals={plan.meals} onToggle={handleToggleMeal} />,
   }))
 
   return (
